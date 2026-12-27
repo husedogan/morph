@@ -1,5 +1,12 @@
 # Sürüm Geçmişi
 
+## [1.4.11-beta.2] - Pre-release
+
+### Changed & Fixed
+- **Ayarlar & Temalar Ergonomisi:** `Görünüm` ve `İndirmeler` gereksiz alt sekmeleri kaldırıldı; `Stüdyo`, `Deneysel` ve `Sistem` alt sekmeleri üst sekmelerle çakışmayan tek satır simge barına indirildi (`Sistem`: `Genel & Bilgi` + ayrı `Depolama`, `Rehber ve Sık Sorulanlar` varsayılan görünür). Daraltılmış **Temalar** şeridi genişletmeden doğrudan yatay kaydırmalı (dokunmatik + fare sürükle/tekerlek) hale getirildi.
+- **Deneysel Kapı Düzenlemeleri:** `Tam Yedek (JSON)` ve `Paylaşılabilir Kurulum` (`expBackupAdvancedExport`, Slot 23) ile İndirici üst araç çubuğundaki `Kurtarma, Çerez & Kurallar` çekmecesi (`expDlShowExtrasDrawer`) varsayılan kapalı deneysel anahtarlar altına alındı.
+- **Açılır Çark (WheelMenu) Geometri Motoru (`wheelMenuGeometry.ts`):** Tüm 6 açılır çark stili (`Klasik`, `Stüdyo`, `Halka`, `Minimal`, `8gen`, `Geometrik`) ve `28×28` önizleme simgeleri tek saf geometri motoruna bağlandı; `Klasik` ve `Stüdyo` orijinal göbek/dış kenar oranlarını koruyarak tüm dikişlerde (yatay `Fotoğraf` – `Dosya Seç` ve `Kitaplık` – `Sunucu` dahil) eşit açıklık ve `geometricPrecision` keskinliğine kavuşturuldu; `Halka` ve `Minimal` stillerindeki saat 12 `359.9°` halka dikişi kaldırıldı; `8gen` / `Geometrik` çokgen çarklarda gerçek çokgen sınırına oturan dokunma algılaması ve ağırlık merkezli etiket hizalaması eklendi.
+
 ## [1.4.11-beta.1] - Pre-release
 
 > Arşivlenen seri: `v1.4.9-beta.1` .. `v1.4.9-beta.37` → [docs/archive/CHANGELOG_1.4.9-beta.md](docs/archive/CHANGELOG_1.4.9-beta.md) (git etiketi: `archive/1.4.9-beta-end`).
