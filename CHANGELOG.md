@@ -1,5 +1,12 @@
 # Sürüm Geçmişi
 
+## [1.4.11-beta.3] - Pre-release
+
+### Fixed (Dalga 1 — Video Düzenleyici, Bağlantı İndir & Android Native Kritik Düzeltmeler)
+- **Video Düzenleyici & Önizleme (`VE-01..05`, `VE-25`):** Özel saatten (boşluk/donuk kare/ters) aynı kaynağın normal klibine geçişte playhead donması giderildi (farklı kaynaklarda eski `currentTime` taşınmaz); 1440p/4K metin/şekil/maske/filigran PNG tuvalleri orantılı tek ölçekle kareleşmeden üretilir; rampalı klip bölünmesinde lokal hız ve keyframe sınırları korunur; `PreviewMonitor` portre 16:9 kareleşmesi `ResizeObserver + fitAspect` ile düzeltildi; `StyleFxMiniTimeline` `pointercancel` hayalet FX ve `NaN` süre koruması eklendi; `morph:prefs-sync` çift yönlü hale getirildi.
+- **FFmpeg Export & Efekt Hattı (`VE-03`, `VE-13..16`, `AD-01..03`):** `fitMode='blur'` ön katmanındaki opak siyah `pad` kaldırıldı; PiP klip animasyonları şeffaf RGBA + `pipW×pipH` boyutuna uyarlandı; PiP blend modunda sonsuz kare kilidi (`:shortest=1` + sınırlı süre) çözüldü; sessiz ana video + kısa sesli PiP + harici müzik kırpılması `,apad` ile önlendi; `video_snapshots`, `video_split` ve `extract_audio` Android native-first + boyut/watchdog korumasına alındı; `h264_mediacodec` sessiz CRF/preset ezmesi ve 3× tekrar kodlama kapatıldı, 10-bit FX `blend` girişleri `yuv420p`'ye sabitlendi.
+- **Bağlantı İndir, Android FGS & Sunucu Güvenliği (`DL-01..05`, `DL-12`, `DL-13`, `AD-06`):** Duraklat (`Pause`) artık `'paused'` nedeni ile `.morphpart` dosyasını korur; `tokenRefresh` açıkken 401/403/410 hatalarında kısmi dosya silinmez; `dlProxyUrl` proxy'siz fallback ve kısa devre sızıntısı kapatıldı; `strictAudio: true` mux hatası yutulmadan fallback'e yönlendirilir; Pro varsayılan metadata bayrakları açıkça seçili `NewPipe`/`Cobalt` motorunu ezmez; Android 0-bayt native dosyalar Video Editör/Ses Stüdyosu ve kuyruk tariflerine güvenle aktarılır; `/api/download-range` semafor + 16 MB non-206 tavanı eklendi; Android 15/16 `MorphDownloadService` `onTimeout` ve `ACTION_PROGRESS` çökme koruması eklendi.
+
 ## [1.4.11-beta.2] - Pre-release
 
 ### Changed & Fixed
