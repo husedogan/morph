@@ -1,5 +1,11 @@
 # Sürüm Geçmişi
 
+## [1.4.11-beta.5] - Pre-release
+
+### Fixed (Paket A Cilaları & Güvenlik Sıkılaştırması)
+- **Android Native & Başlık Güvenliği (`AD-13b`, `DL-19b`, `AD-10`):** `downloadWithYtDlp` ve `downloadHlsToMp4` yollarında da `parseSafeExtraHeaders` zorunlu kılındı; `CachedHlsManifest` `finalUrl` alanıyla redirect korunumu eklendi; `nativeBridge.ts` Android 13+ `media` izin durumu raporlaması netleştirildi (manifest `READ_MEDIA_*` beyanları gerçek cihaz testine bırakıldı).
+- **Video & Ses Çıktı Eşliği (`VE-18`, `VE-22`, `VE-26b`, `VE-27`):** FFmpeg `acompressor` `makeup=2` canlı DSP önizlemesiyle eşitlendi (6 dB fark giderildi); `audio_to_video` MP4 çıktısına `-pix_fmt yuv420p -movflags +faststart` eklendi; `video_storyboard` `scale=320:-2` ile tek-sayı piksel koruması eklendi; `exportAudioProBlob` native hata logu ve WASM öncesi 350 MB boyut koruması eklendi.
+
 ## [1.4.11-beta.4] - Pre-release
 
 ### Fixed & Improved (Dalga 2, 3 & Seçici Dalga 4 — Bellek/OOM, Android Native, Sniffer, Sunucu & WYSIWYG)
