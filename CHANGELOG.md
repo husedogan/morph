@@ -1,5 +1,13 @@
 # Sürüm Geçmişi
 
+## [1.4.11-beta.10] - Pre-release
+
+- **PDF Doğrudan Düzenle — Çok Fontlu Satır Kayma/Çiftlenme Düzeltmesi:** `extractEditableTextLines` (`pdfTextEdit.ts`) aynı satırdaki farklı `fontName` veya `fontSize` (>0.6 pt) parçalarını tek blokta birleştirmeyi bıraktı. Kalın etiket + normal değer satırlarında (ör. `Boğaziçi Kurumlar V.D.: 265 017 9910`, `Web Sitesi :www.d-market.com.tr`) düzenleme artık sağa kaymıyor veya çiftlenmiyor.
+- **PDF Doğrudan Düzenle — Seçim Kutusu & Geri Al/Yinele:** `activeTextareaWidthPt` (`PdfDirectEditModal.tsx`) düzenleme başında sıkı (`boxWidthPt + 8`) kalacak şekilde daraltıldı (imza/yan sütun taşması önlendi). `handleUndo` ve `handleRedo` artık kaydedilmemiş taslak taşımayan veya doğrudan etkilenen `activeEdit` seçim kutusunu temizliyor.
+- **Video Düzenleyici:** `speed` butonu `speedRamp` destekli `clipTimelineDuration` hesabına geçirildi (`VideoEditor.tsx`); kadraj kırpma önizlemesine yumuşak `transform` geçişi eklendi (`PreviewMonitor.tsx`).
+- **Ses → MP4 Boyut Optimizasyonu:** `ffmpegOps.ts` içinde `audio_convert` (MP4) ve `audio_to_video` `24 fps / ultrafast` yerine `15 fps / veryfast / -crf 30 / -maxrate 350k / -bufsize 700k / -b:a 128k` olarak ayarlandı (`yuv420p` ve `+faststart` korundu).
+- **Test:** `wave5-beta5-fixes.test.mjs` içindeki `audio_to_video` penceresi güncellendi (351/351 geçti).
+
 ## [1.4.11-beta.9] - Pre-release
 
 - **Video Düzenleyici — Ses Ayırma Senkronu:** `VideoEditor.tsx` içindeki 3 ses ayırma yolunun tamamında (`detachOriginalAudioClip`, `handleSplitAtPlayhead`, ses kırpma ayırması) `(sourceEnd - sourceStart) / speed` yerine `clipTimelineDuration(vc)` ve etkin oynatma hızı (`rawSpan / spanSec`) kullanıldı; eksik `detachedFromVideoClipId: vc.id` bağlantıları eklendi.
