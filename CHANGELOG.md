@@ -1,5 +1,11 @@
 # Sürüm Geçmişi
 
+## [1.4.11-beta.9] - Pre-release
+
+- **Video Düzenleyici — Ses Ayırma Senkronu:** `VideoEditor.tsx` içindeki 3 ses ayırma yolunun tamamında (`detachOriginalAudioClip`, `handleSplitAtPlayhead`, ses kırpma ayırması) `(sourceEnd - sourceStart) / speed` yerine `clipTimelineDuration(vc)` ve etkin oynatma hızı (`rawSpan / spanSec`) kullanıldı; eksik `detachedFromVideoClipId: vc.id` bağlantıları eklendi.
+- **Video Düzenleyici — Kadraj Kırpma Önizlemesi:** `PreviewMonitor.tsx` içinde `customCropClipPath` yerine kırpılan alanı **ortalamalı ve orantılı ölçekli** gösteren `customCropStageStyle` (`translate(50%, 50%) scale(s) translate(-cx%, -cy%)` + `clipPath`) eklendi; geçiş katmanı, V1 video ve önce/sonra karşılaştırma katmanlarının tamamında uygulandı.
+- **Test:** `tests/beta9-ve-detach-crop.test.mjs` eklendi.
+
 ## [1.4.11-beta.8] - Pre-release
 
 - **Android derleme düzeltmesi:** `MorphEnginesPlugin.java` içinde `beta.7` düzenlemesi sırasında yanlışlıkla 6 ilgisiz `catch (Exception ignored) {}` bloğuna eklenen `emitNewPipeProgress(processId, ...)` kaldırıldı; uyarı yalnızca `downloadHlsToMp4` (L11572) içinde bırakıldı.
