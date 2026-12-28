@@ -1,5 +1,17 @@
 # Sürüm Geçmişi
 
+## [1.4.11-beta.8] - Pre-release
+
+- **Android derleme düzeltmesi:** `MorphEnginesPlugin.java` içinde `beta.7` düzenlemesi sırasında yanlışlıkla 6 ilgisiz `catch (Exception ignored) {}` bloğuna eklenen `emitNewPipeProgress(processId, ...)` kaldırıldı; uyarı yalnızca `downloadHlsToMp4` (L11572) içinde bırakıldı.
+
+## [1.4.11-beta.7] - Pre-release
+
+- **Paket 1 (Android, HLS & PDF kritik kalkanı):** `AD-05` API 29+ yazma probu ve `MediaStore.Downloads.insert` (`IS_PENDING 1→0`) yardımcısı; `AD-07` `IS_PENDING = 0`, tam klasör eşleme ve göreli yol tekilleştirme; `DL-16a..d` `CipherInputStream` 64 KB akış, 16 B AES anahtar kontrolü, şifreli `EXT-X-MAP`, `long mediaSeq` ve `KEYFORMAT` reddi; `DL-18a..c` Muxed 4 bayrak, `HTTP 410` hızlı hata ve ayrı ses uyarısı; `DL-20` Range `200 OK` akış iptali ve `'no-etag'` koruması; `PD-02` PDF/A-2b gerçek hata kontrolü; `PD-03` `/ByteRange` ön/son fazla bayt tespiti; `PD-06` paylaşılan Form XObject COW redaksiyonu.
+- **Paket 2 & PDF Önizleme:** `PdfDirectEditModal` içinde kayıt sonrası **Kaydedilen PDF Önizlemesi** (`Düzenlemeye Dön` / `Onayla ve Kaydet`); `VE-22`, `VE-26b`, `VE-28..31`, `VE-33`, `VE-35`, `VE-37`; `PD-04`, `PD-05`, `PD-08`, `PD-09`; `IM-04`, `IM-05`, `IM-07`, `IM-08`, `IM-09`; `SC-01..04`, `SC-06`.
+- **Paket 3 (Açılış hızı, bellek & cilalar):** `PF-04` `vite.config.ts` `modulePreload` üzerinden `vendor-ffmpeg`/`ffmpegOps` kaldırıldı (`PRELOAD_HITS=0`); `PF-01..03` LRU 64 ve kaynak temizliği; `AD-11` (uyarlı), `AD-14`, `DL-19`, `DL-22..24`.
+- **Paket 4 (UX & `default: false` bayraklar):** `UX-02` kuyruk banner `Devam Et` etiketi, `UX-04` arama boş durum `Tümünde ara`/`Temizle`, `UX-07` `TimelineWaveformSvg` `useMemo`; `OZ-01..03` (`default: false`, normal `Ayarlar` dışı).
+- **Test:** 349/349 geçti (`paket1-beta6-critical`, `paket2-beta6-security`, `paket3-beta6-perf`, `paket4-beta6-ux`).
+
 ## [1.4.11-beta.6] - Pre-release
 
 ### Fixed (Paket A Çekirdek — Scoped Storage MediaStore, HLS/Token & Timeline)
