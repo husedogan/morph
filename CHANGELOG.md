@@ -1,5 +1,12 @@
 # Sürüm Geçmişi
 
+## [1.4.11-beta.6] - Pre-release
+
+### Fixed (Paket A Çekirdek — Scoped Storage MediaStore, HLS/Token & Timeline)
+- **Android 11–16 Scoped Storage (`AD-05`):** `listPublicMorphFiles` artık API 29+ cihazlarda `MediaStore.Downloads.EXTERNAL_CONTENT_URI` (`RELATIVE_PATH LIKE 'Download/Morph%'`) sorgusuyla diskte yeniden kurulum sonrası görülemeyen dosyaları da `contentUri` ile eksiksiz listeler.
+- **HLS/Token Güvenliği (`DL-16`, `DL-18`):** `parseHexIv` tırnaklı/bozuk `IV=` değerlerinde `NumberFormatException` atmadan güvenli temizleme ve uzunluk doğrulaması yapar; `tokenRefresh` başarılı yenileme sonrası `attempt` sayacını tüketmez (`attempt--`).
+- **Video Zaman Çizelgesi (`VE-11`, `VE-12`):** Ters + hız rampalı klipte sol kenar kırpma (`trimVideoClipHandle`) doğrudan `sourceOffsetToTimelineOffset(c, deltaSrc)` kullanacak şekilde düzeltildi; `PipLayerVideo` ters oynatma efektine `pipClip.speedRamp` bağımlılığı eklendi.
+
 ## [1.4.11-beta.5] - Pre-release
 
 ### Fixed (Paket A Cilaları & Güvenlik Sıkılaştırması)
