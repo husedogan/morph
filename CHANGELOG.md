@@ -1,5 +1,15 @@
 # Sürüm Geçmişi
 
+## [1.4.11-beta.11] - Pre-release
+
+- **Veri kaybı & yarış (Dalga 1):** IDB kota dolunca sahte "Proje kaydedildi" ve taslak silme önlendi (`S-01`); kuyrukta çift başlatma ve iptal sonrası `done` işaretleme yarışları kapatıldı (`R-01`, `R-02`, `R-05`); video maskesi önizleme/export 100× farkı düzeltildi (`B-01`); harici ses fade zarfı `adelay` öncesine alındı (`B-02`).
+- **Güvenlik:** Cross-origin HLS alt playlist çerez sızıntısı, FFmpeg header CRLF enjeksiyonu, IPv6 fail-open, port duyarlı localhost + URL bağlı stream token, `postMessage('*')`, log/tanı redaksiyonu (`G-01..G-09`, `S-08`, `S-09`).
+- **Android:** MediaStore yetim `IS_PENDING=1` temizliği, FGS sayaç sızıntısı, `Locale.ROOT`, tek prefs dosyası (`N-01`, `N-03..N-05`).
+- **PDF / Arşiv:** Çoklu Form XObject klon & redaksiyon, OCR katmanı `q/Q` izolasyonu, surrogate `beginbfrange`, `₺→TL`, derin metadata temizliği, PDF/A ön kontrol, imza derinliği, ZIP/7z bomba ve MLK2 tavanları, PDF.js/canvas temizliği (`B-03..B-08`, `S-03`, `S-05..S-07`, `M-03..M-06`).
+- **Video / Ses / İndirici:** Arka planda oynatma durdurma, ID3 düşük bellek, slayt/altyazı kayması, boyut tahmini, `Mb/s` 8× hız hatası, HLS `BYTERANGE`/`EXT-X-MAP`, sessiz-video uyarısı, yetim ayrılmış ses (`M-01`, `M-02`, `B-07`, `B-09..B-13`, `R-03`, `R-04`, `R-06..R-08`).
+- **Arayüz:** 21 tema token uyumu, 361px taşma/kırpma, `break-all` temizliği, kısa arama yer tutucusu, `font-mono-num`, kaydırma ipucu, dokunma alanları (`DS-01..DS-24`, `U-01`, `U-03`).
+- **Test:** 351/351 geçti.
+
 ## [1.4.11-beta.10] - Pre-release
 
 - **PDF Doğrudan Düzenle — Çok Fontlu Satır Kayma/Çiftlenme Düzeltmesi:** `extractEditableTextLines` (`pdfTextEdit.ts`) aynı satırdaki farklı `fontName` veya `fontSize` (>0.6 pt) parçalarını tek blokta birleştirmeyi bıraktı. Kalın etiket + normal değer satırlarında (ör. `Boğaziçi Kurumlar V.D.: 265 017 9910`, `Web Sitesi :www.d-market.com.tr`) düzenleme artık sağa kaymıyor veya çiftlenmiyor.
