@@ -1,5 +1,11 @@
 # Sürüm Geçmişi
 
+## [1.4.15]
+
+- **Kesit (trim) donma & ses kayması düzeltmesi:** `MorphEnginesPlugin.java` içinde hem çift akışlı (adaptive) hem tek akışlı (muxed) ortadan kesitlerde `-c copy` yerine kare-hassas **`libx264 (veryfast, crf 21) + aac (128k)`** kodlama kullanılıyor; 5.48 sn sessiz başlangıç, kırpılma ve GOP donmaları giderildi.
+- **`NewPipe` motor sırası düzeltmesi:** `linkDownloader.ts` içinde kayıtlı çerez (`hasManualCookie`) artık kullanıcının açıkça seçtiği `NewPipe` motorunu ezip `yt-dlp`'yi başa almıyor.
+- **`Diğer` şifre kutusuna `logs` kısayolu:** Kilitli `Diğer` şifre kutusuna **`logs`** yazınca `QuickLogsPanel` lazy-load açılır; **Kopyala** ve **Cihaza Kaydet (`.txt`)** ile hızlı log paylaşımı sağlanır (`SettingsScreen` doğrudan `adminErrorLog` import etmez).
+
 ## [1.4.13]
 
 - **Kenar görünümü geri alma:** Yatay kaydırma soldurma sınıfı (`.morph-scroll-fade-x`) 14 bileşenden kaldırıldı; sol/sağ kenar çizgileri artık silinmeden net görünüyor (yalnızca orijinal `StudioBottomBar` korundu).
