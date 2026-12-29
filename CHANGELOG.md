@@ -1,5 +1,12 @@
 # Sürüm Geçmişi
 
+## [1.4.17]
+
+- **Çerez `Açık/Kapalı` & `Temizle`:** İndirici çerez kutusuna bağımsız `Açık/Kapalı` anahtarı ve `Temizle` butonu eklendi; kapalıyken çerez gönderilmez ve `yt-dlp` **Önerilen** olarak takılı kalmaz.
+- **`NewPipe` motor sırası:** `dlForceH264`, çerez veya `Bölümler/ID3` ayarları artık kullanıcının açıkça seçtiği `NewPipe` motorunu `yt-dlp` ile ezmiyor.
+- **`Kesit Seç` süre girişi:** Etiket kırpılması giderildi, `→ HH:MM:SS` önizlemesi alta alındı, odaklanınca tüm metin seçiliyor ve yazarken kırmızı hata uyarısı yanıp sönmüyor.
+- **Yenilenen `QuickLogsPanel`:** `Tümü / Hata / Uyarı` filtre sekmeleri, `TXT / JSON` dışa aktarma, onaylı `Temizle`, tek tek açılır kartlar, per-kayıt kopyala/ayrı indir ve depolama hata `try/catch` + klasör yolu toast'ı eklendi.
+
 ## [1.4.15]
 
 - **Kesit (trim) donma & ses kayması düzeltmesi:** `MorphEnginesPlugin.java` içinde hem çift akışlı (adaptive) hem tek akışlı (muxed) ortadan kesitlerde `-c copy` yerine kare-hassas **`libx264 (veryfast, crf 21) + aac (128k)`** kodlama kullanılıyor; 5.48 sn sessiz başlangıç, kırpılma ve GOP donmaları giderildi.
