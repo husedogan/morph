@@ -1,5 +1,21 @@
 # Sürüm Geçmişi
 
+## [1.4.11] - Release
+
+**`v1.4.11-beta.1` → `v1.4.11-beta.11` serisinin tamamını birleştiren kararlı sürüm:**
+
+- **Veri Kaybı & Yarış Koruması:** IDB kota doluluğunda sahte "Proje kaydedildi" ve kurtarma taslağı silinmesi önlendi (`S-01`); kuyrukta çift başlatma ve iptal sonrası `done` işaretleme yarışları kapatıldı (`R-01`, `R-02`, `R-05`); `deleteClipKeepGap`/`deleteClipRipple` yetim ayrılmış ses düzeltildi (`R-06`).
+- **Video Düzenleyici & Ses/FFmpeg:** Klip maskesi önizleme/export 100× birim farkı düzeltildi (`B-01`); gecikmeli harici seste fade zarfı `adelay` öncesine alındı (`B-02`); ses ayırma senkronu ve ortalanmış yumuşak kadraj kırpma (`beta.9`, `beta.10`); Ses → MP4 boyut optimizasyonu (`15 fps / veryfast / -crf 30 / -maxrate 350k`); arka planda rAF/ChromaKey durdurma (`M-01`); ID3 düşük bellek (`M-02`); slayt/altyazı/boyut tahmini düzeltmeleri (`B-07`, `B-09`, `B-10`, `B-13`).
+- **Bağlantı İndirici, Kesit & WebIDM:** Android kesit önceliği **`ytdlp_native → newpipe → builtin`**; NewPipe çift akışlı uzak kesit A/V ses kayması ve `audioOnly` trim düzeltmesi; `Mb/s` vs `MB/s` 8× hız hatası (`B-11`); HLS `BYTERANGE`/`EXT-X-MAP` + sessiz video uyarısı (`B-12`); Scoped Storage `MediaStore.Downloads` + yetim `IS_PENDING=1` temizliği (`AD-05`, `N-01`); `Locale.ROOT` ve tek prefs dosyası (`N-03..N-05`).
+- **PDF, Belge & Arşiv:** Çok fontlu satır kayma/çiftlenme ve Undo/Redo seçim kutusu düzeltmesi (`beta.10`); kayıt sonrası **Kaydedilen PDF Önizlemesi** (`beta.7`); çoklu Form XObject klon & COW redaksiyon (`B-03`, `B-04`); OCR `q/Q` izolasyonu (`B-05`); non-BMP `beginbfrange` (`B-06`); `₺→TL` (`B-08`); derin metadata temizliği, PDF/A ön kontrol, imza derinliği (`S-05..S-07`); ZIP/7z bomba ve MLK2 boyut tavanları (`M-03`, `M-04`); PDF.js & canvas GPU temizliği (`M-05`, `M-06`).
+- **Güvenlik & Gizlilik:** Cross-origin HLS alt playlist çerez soyma (`G-01`), FFmpeg header CRLF temizliği (`G-02`), IPv6 fail-closed (`G-03`), port duyarlı `localhost` + URL bağlı `?st=` HMAC token (`G-04`), tanılama/log redaksiyon sertleştirmesi (`G-05`, `G-06`), `postMessage` origin & sandbox eşitleme (`G-07..G-09`), `Content-Encoding` / `xhtml/svg` koruması (`S-08`, `S-09`).
+- **Arayüz & 361px/21 Tema Cilası:** `ExperimentalToolLauncher` ve modal token uyumu (`DS-02`, `DS-07`, `DS-16`, `DS-22`, `DS-23`); kısa arama yer tutucusu (`DS-04`); `font-mono-num` (`DS-06`); `break-all` temizliği (`DS-03`, `DS-10`, `DS-11`); yatay kaydırma fade ipucu (`DS-01`, `DS-09`, `DS-20`); Kitaplık rozet/WebIDM URL sadeleştirmesi (`DS-12..14`, `DS-17..19`, `DS-21`, `DS-24`); Türkçe klasör simgesi (`U-03`).
+- **CI / Release:** `build-apk.yml` artifact kotası dolduğunda Release yüklemesini engellemeyecek şekilde `continue-on-error: true` + `retention-days: 3` eklendi.
+
+## [1.4.9-beta] - Consolidated Beta Series
+
+`v1.4.9-beta.1` → `v1.4.9-beta.37` arasındaki tüm 1.4.9 beta sürümlerinin birleştirilmiş özet etiketi (`v1.4.9-beta.37` üzerine mühürlendi).
+
 ## [1.4.11-beta.11] - Pre-release
 
 - **Veri kaybı & yarış (Dalga 1):** IDB kota dolunca sahte "Proje kaydedildi" ve taslak silme önlendi (`S-01`); kuyrukta çift başlatma ve iptal sonrası `done` işaretleme yarışları kapatıldı (`R-01`, `R-02`, `R-05`); video maskesi önizleme/export 100× farkı düzeltildi (`B-01`); harici ses fade zarfı `adelay` öncesine alındı (`B-02`).
