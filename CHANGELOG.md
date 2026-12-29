@@ -1,5 +1,12 @@
 # Sürüm Geçmişi
 
+## [1.4.13]
+
+- **Kenar görünümü geri alma:** Yatay kaydırma soldurma sınıfı (`.morph-scroll-fade-x`) 14 bileşenden kaldırıldı; sol/sağ kenar çizgileri artık silinmeden net görünüyor (yalnızca orijinal `StudioBottomBar` korundu).
+- **Kesit (trim) hız geri alma:** `MorphEnginesPlugin.java` içinde uzun YouTube videolarında tüm dosyayı indirmeye zorlayıp takılmaya yol açan `canRemoteDualTrim` sınırı geri alındı.
+- **`Ayarlar → Deneysel → Diğer` — `16 · Çerez Çözüm Yolları`:** 3 bağımsız, varsayılan kapalı seçenek eklendi: `403’te Otomatik Çerezsiz Yeniden Dene`, `Tek Dokunuşla Tarayıcıdan Çerez Al`, `Hata Kartında Çerez Temizle Butonu`.
+- **`Diğer` sıralama & sayaç düzeltmesi:** Atlama/karışıklık olan slot numaraları baştan sona **`1–23`** sıralandı ve üst rozet sayacı tüm 22 switch'i doğru sayacak şekilde güncellendi.
+
 ## [1.4.11]
 
 - **Veri kaybı & yarış koruması:** IDB kota doluluğunda sahte "Proje kaydedildi" ve taslak silinmesi önlendi; kuyrukta çift başlatma ve iptal sonrası `done` işaretleme yarışları kapatıldı; silinen video sonrası yetim ayrılmış ses düzeltildi.
