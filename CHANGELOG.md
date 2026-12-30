@@ -1,5 +1,13 @@
 # Sürüm Geçmişi
 
+## [1.4.29]
+
+- **MediaStore Dosya Adı Regresyon Düzeltmesi:** `publishFileToMediaStoreDownloads` içine `displayName` parametresi eklendi; `saveFileToMediaStore` ve `publishCachedFileToMediaStore` artık geçici `ms_*` / `ms-stage-*` isimleri yerine gerçek temiz dosya adını (`safeName`) kaydediyor.
+- **Sade İndirici Çerez Regresyon Düzeltmesi:** `LinkDownloader.tsx` içinde `opts.bypassCookies = '1'` yalnızca kullanıcı çerezi açıkça kapattığında (`!cookieEnabled`) gönderiliyor; sade modda (`simpleMode`) kayıtlı çerez/WebView oturumları artık ezilmiyor.
+- **Kitaplık 65+ Lazy Önizleme:** `LibraryItemThumb` artık `previewUrl` boş kalan 65. ve eski görseller için görünür olunca (`IntersectionObserver`) `item.blob` üzerinden güvenli lazy önizleme üretiyor (çıkışta otomatik `revokeObjectURL`).
+- **WebView Pinch-Zoom Kilidi:** `index.html` viewport meta etiketine `maximum-scale=1.0, user-scalable=no` geri getirildi (uygulama içi stüdyo dokunmatik/sürükleme kararlılığı korunur; büyütme `uiScale` ile sürer).
+- **OTA Yönlendirme & Ağ/RAM Dengesi:** GitHub APK yönlendirme kontrolü HTTPS zorunlu kalarak `github.com` ve `*.githubusercontent.com` olarak esnetildi; `MorphHttpDownloader` bağlantı/okuma zaman aşımı 12/18 sn'ye sıkılaştırıldı; 4 GB cihaz WASM tavanı 120→150 MB olarak dengelendi.
+
 ## [1.4.27]
 
 - **Android Storage, Kitaplık LRU & APK Koruması (`A-01R`, `A-03R`, `A-04R`, `A-07R`):** `saveFileToMediaStore` fallback çift dosya adı ve paralel `tmpFile` yarışı giderildi; >4 MB dosyalar `Directory.Cache` + `publishCachedFileToMediaStore` üzerinden parçalı yayınlanarak ~140 MB Base64 RAM sıçraması kaldırıldı; kitaplık `loadLibraryItems` >64 görselde üstteki en yeni önizlemeleri iptal etmeyecek şekilde MRU + ilk 64 korumalı yapıldı; `reconcileLibraryWithDisk` yeni disk kayıtlarında `f.relPath` koruyor; APK yönlendirme host doğrulaması `new URL().getHost()` ve tam GitHub izin listesine daraltıldı.
