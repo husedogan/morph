@@ -1,5 +1,12 @@
 # Sürüm Geçmişi
 
+## [1.4.19]
+
+- **Dalga 1 — `MediaStore.Downloads` (`A-01`):** Android 10+ üzerinde `saveFileToMediaStore` köprüsü eklendi; `saveOrDownloadBlob` artık dosyaları atomik (`IS_PENDING 1→0`) biçimde doğrudan görünür `İndirilenler/Morph/` klasörüne yayınlıyor.
+- **Dalga 1 — CI Sürüm & Lockfile Kilidi (`A-02`, `F-02`):** `build-apk.yml` tek-sayılı sürümleri (`1.4.19`, `1.4.21`…) otomatik **Beta (`prerelease: true`)** olarak etiketliyor ve `cache: 'npm'` kullanıyor; `check-version.mjs` artık `package-lock.json` sürüm uyumunu doğruluyor.
+- **Dalga 1 — Çerez, 403 & Kesit Onarımları (`D-01`–`D-04`):** `cookieEnabled` `localStorage`'da kalıcı; `16.3` tek tıkta gerçekten çerezsiz yeniden deniyor (`bypassCookies`); Java `disableWebViewCookie` ile WebView çerez geri-enjeksiyonu kesildi; `yt-dlp` sabit `player_client` kilidi yalnızca `poToken` varken aktif ve `--download-sections` artık `--force-keyframes-at-cuts` ekliyor; NewPipe açık uçlu kesit & uzak ses kesiti (`aac`/`libopus`) ve FFmpeg `stderr` günlüğü eklendi.
+- **Dalga 1 — Güvenlik & Video 60fps (`G-01`, `G-02`, `G-07`, `G-08`, `E-01`):** `/api/download-stream` XML/XSL/MathML engelleyip `attachment` + `CSP sandbox` zorluyor; `WebIdmBrowserModal` `postMessage` origin filtresi; `redactAdminErrorText` SOCKS5/`?st=`/PO Token/CLI maskeleme ve `DiagnosticSession.step()` redaksiyonu; HTTPS `Secure` çerezlerin düz HTTP'ye sızması kapatıldı; `ffmpegOps.ts` 5 `color=c=black` katmanına `:r=${effFps}` eklenerek 60fps→25fps judder giderildi. *(PDF kelime düzenleme dosyalarına 0 dokunuş.)*
+
 ## [1.4.17]
 
 - **Çerez `Açık/Kapalı` & `Temizle`:** İndirici çerez kutusuna bağımsız `Açık/Kapalı` anahtarı ve `Temizle` butonu eklendi; kapalıyken çerez gönderilmez ve `yt-dlp` **Önerilen** olarak takılı kalmaz.
