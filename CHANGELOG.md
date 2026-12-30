@@ -1,5 +1,11 @@
 # Sürüm Geçmişi
 
+## [1.4.21]
+
+- **Dalga 2 — İndirici, Kesit & Kuyruk (`D-05`, `D-06`, `D-07`):** `parseTrimTimeToSec` sıkı doğrulama (`01:30:` / `01:90` reddi, `1.50` belirsizliği giderildi, `maxLength=12`); `NewPipe` pinlendiğinde eski `yt-dlp` parıltısı gizlendi; `yt-dlp` zaman aşımı ve tekrar sayısı mobilde hızlandırıldı (`--socket-timeout 15 --retries 4 --fragment-retries 5`); tekil sekme `trimStart/trimEnd` değerlerinin kuyruk öğelerine sızması kesildi; HLS ayrı ses izi başarısız olduğunda sessiz MP4 üretimi engellendi.
+- **Dalga 2 — Android, APK Doğrulama & IDB (`A-03`, `A-04`, `A-07`):** APK yönlendirme zincirinde her adımda HTTPS + GitHub host doğrulaması ve `checksums.sha256` yedek doğrulaması; `openDownloadedFile` chooser `ClipData` + okuma izni ve `Uri.fromFile` kaldırma; `libraryDb` 64'lü Blob URL LRU + `relPath` koruması + `onversionchange` temiz kapatma.
+- **Dalga 2 — Türkçe Arama, Gizlilik & UX (`F-03`, `F-04`/`O-09`, `F-05`/`O-11`, `G-09`, `G-10`, `N-02`, `O-12`):** Paylaşılan `normalizeSearchTr` 4 arama ekranına bağlandı (`İ/ı` aramaları); `index.html` pinch-zoom açıldı; `linkMetadata` `HEAD/GET` `res.ok` + HTML reddi; `cancelServerJob` boolean dönüşü; `WebIdmBrowserModal` Tümünü Aktar geçici gizlilik temizliği; `prefsBackup` `dlProxyUrl` sızıntısı kapatıldı; `Diğer` rozet sayacı **23/23** eşitlendi; `useAsyncActionLock` çift-dokunma hook'u eklendi. *(PDF kelime düzenleme dosyalarına 0 dokunuş.)*
+
 ## [1.4.19]
 
 - **Dalga 1 — `MediaStore.Downloads` (`A-01`):** Android 10+ üzerinde `saveFileToMediaStore` köprüsü eklendi; `saveOrDownloadBlob` artık dosyaları atomik (`IS_PENDING 1→0`) biçimde doğrudan görünür `İndirilenler/Morph/` klasörüne yayınlıyor.
