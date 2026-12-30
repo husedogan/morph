@@ -1,5 +1,11 @@
 # Sürüm Geçmişi
 
+## [1.4.23]
+
+- **Dalga 3 — 9 `Pro` Dosya Adı Temizliği (`F-01`):** Tüm aktif `Pro` ekli dosya adları temizlendi (`AudioStudio`, `ImageStudioModal`, `LinkDownloader`, `PdfAndArchiveModal`, `SettingsToolsTab`, `audioStudioOps`, `imageStudioOps`, `pdfExtras`, `workspaceStore`) ve 45 kaynak/test dosyası eşzamanlı güncellendi. *(PDF kelime düzenleme mantığına 0 dokunuş — sadece `pdfProExtras`→`pdfExtras` import yolu.)*
+- **Dalga 3 — Repo Hijyeni (`F-06`):** Tekrarlı kilit dosyası `bun.lock` ve eski `.morph-baseline/` + `.morph-telemetry-baseline/` kalıntıları kaldırıldı (tamamı git geçmişinde saklı).
+- **Dalga 3 — Tutarlılık (`N-06`, `O-09`):** `MorphTerminalModal` tekerlek simge önceliği `wheelIconStyle || expWheelShape` ile eşitlendi; `DocumentViewerModal` altyazı araması Türkçe `normalizeSearchTr` kullanıyor.
+
 ## [1.4.21]
 
 - **Dalga 2 — İndirici, Kesit & Kuyruk (`D-05`, `D-06`, `D-07`):** `parseTrimTimeToSec` sıkı doğrulama (`01:30:` / `01:90` reddi, `1.50` belirsizliği giderildi, `maxLength=12`); `NewPipe` pinlendiğinde eski `yt-dlp` parıltısı gizlendi; `yt-dlp` zaman aşımı ve tekrar sayısı mobilde hızlandırıldı (`--socket-timeout 15 --retries 4 --fragment-retries 5`); tekil sekme `trimStart/trimEnd` değerlerinin kuyruk öğelerine sızması kesildi; HLS ayrı ses izi başarısız olduğunda sessiz MP4 üretimi engellendi.
