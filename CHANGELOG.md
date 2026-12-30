@@ -1,5 +1,9 @@
 # Sürüm Geçmişi
 
+## [1.4.25]
+
+- **Dalga 4 — Bellek, Soket & Sözleşme Dayanıklılığı (`E-12`, `A-08`, `A-09`, `F-05`/`O-11`):** `ffmpegOps.ts` içinde 4–6 GB Android cihazlar için dinamik WASM girdi tavanı (`120/180 MB`); `MorphHttpDownloader` `try / finally { conn.disconnect(); }` ile soket sızıntısı kapatıldı; `downloadMuxedStreamsToMp4` `integrityGuard` doğrulamasını çalıştırıyor ve `autoSubFolder` varsayılanı diğer 5 motorla (`false`) eşitlendi; `SettingsScreen` proje temizleme aksiyonu `useAsyncActionLock` ile çift dokunma yarışına karşı korundu. *(PDF kelime düzenlemeye 0 dokunuş.)*
+
 ## [1.4.23]
 
 - **Dalga 3 — 9 `Pro` Dosya Adı Temizliği (`F-01`):** Tüm aktif `Pro` ekli dosya adları temizlendi (`AudioStudio`, `ImageStudioModal`, `LinkDownloader`, `PdfAndArchiveModal`, `SettingsToolsTab`, `audioStudioOps`, `imageStudioOps`, `pdfExtras`, `workspaceStore`) ve 45 kaynak/test dosyası eşzamanlı güncellendi. *(PDF kelime düzenleme mantığına 0 dokunuş — sadece `pdfProExtras`→`pdfExtras` import yolu.)*
