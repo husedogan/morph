@@ -1,5 +1,11 @@
 # Sürüm Geçmişi
 
+## [1.4.31]
+
+- **NewPipe `v0.27.2` & Gerçek Hata Sebebi:** `NewPipeExtractor` `v0.27.1` → `v0.27.2` güncellendi; YouTube/SoundCloud/Bandcamp/media.ccc.de dışındaki sitelerde artık önce NewPipe denenip *"yanıt vermedi"* uyarısı verilmiyor; yedek motora geçiş banner'ı artık genel *"yanıt vermedi"* yerine gerçek kısa nedeni (`HTTP 403`, `HTTP 429`, `zaman aşımı`, `desteklenmiyor`) gösteriyor.
+- **İndirme & Kesit Kalite Doğruluğu:** NewPipe orta kesit WebM→MP4 Tier 2/3 yolunda `useWebmMux` yerine `effectiveWebmMux` kullanılıyor (`.mp4` içine WebM baytı yazılması engellendi); `yt-dlp` `≤720p` artık 360p muxed yerine `bestvideo[height<=h]` öncelikli seçiyor; `yt-dlp` `pairReq` eşlikçi isteğinden sabit `player_client` kaldırılıp `[height<=h]` ve `parseSafeExtraHeaders` eklendi; Cobalt ses formatı seçili kaliteye göre (`mp3`/`m4a`/`opus`/`ogg`) ayarlanıyor.
+- **Eklenti, Kuyruk & İptal Dayanıklılığı:** Native Cobalt `CapacitorHttp.post` `AbortSignal` iptaline uyuyor; `DownloaderExtrasDrawer` devam doğrulamasında `part.referer` gönderiliyor; `downloadQueueStore` `postPipeline` hatasını sessizce yutmak yerine tamamlanan kartta sarı uyarı olarak gösteriyor.
+
 ## [1.4.29]
 
 - **MediaStore Dosya Adı Regresyon Düzeltmesi:** `publishFileToMediaStoreDownloads` içine `displayName` parametresi eklendi; `saveFileToMediaStore` ve `publishCachedFileToMediaStore` artık geçici `ms_*` / `ms-stage-*` isimleri yerine gerçek temiz dosya adını (`safeName`) kaydediyor.
