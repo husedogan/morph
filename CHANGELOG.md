@@ -1,5 +1,10 @@
 # Sürüm Geçmişi
 
+## [1.4.35]
+
+- **`NewPipeExtractor v0.27.3` + `OkHttp 4.12.0`:** `NewPipeExtractor` en güncel `v0.27.3` sürümüne yükseltildi; `OkHttp 5.5.1` Android `compileSdk 37` istediği için Capacitor API 36 uyumlu en kararlı `4.12.0` sürümüne sabitlendi.
+- **Otomatik Çakışma Algılama & Güvenli Geri Dönüş (Log'a Yansır):** `MorphHttpDownloader` artık `OkHttpClient`'ı tembel (`lazy`) ve `Throwable`/`LinkageError` korumalı başlatıyor; herhangi bir sürüm/ABI çakışması olursa çökmek yerine otomatik `HttpURLConnection`'a düşüp `ENGINE_CONFLICT` kaydını doğrudan **`logs` paneline** (`adminErrorLog`) yazıyor. `getEnginesStatus()` ve `initNewPipe()` da tüm sınıf/bağlantı hatalarını yakalayıp raporluyor.
+
 ## [1.4.33]
 
 - **`OkHttp 4.12.0` (Apache-2.0) Yükseltmesi:** `MorphHttpDownloader` ham `HttpURLConnection`'dan `OkHttpClient`'a geçirildi (HTTP/2, bağlantı havuzu, otomatik gzip, http↔https yönlendirme, bağlantı/okuma/çağrı zaman aşımı `12/18/24 sn`, geçici ağ hatasında otomatik tekrar).
