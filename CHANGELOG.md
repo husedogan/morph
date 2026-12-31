@@ -1,5 +1,12 @@
 # Sürüm Geçmişi
 
+## [1.4.33]
+
+- **`OkHttp 4.12.0` (Apache-2.0) Yükseltmesi:** `MorphHttpDownloader` ham `HttpURLConnection`'dan `OkHttpClient`'a geçirildi (HTTP/2, bağlantı havuzu, otomatik gzip, http↔https yönlendirme, bağlantı/okuma/çağrı zaman aşımı `12/18/24 sn`, geçici ağ hatasında otomatik tekrar).
+- **`yt-dlp` 403 Alternatif İstemci Zinciri:** YouTube `poToken` yokken `403` / `bot` hatası alınırsa tek sefer `android_vr,tv,web_safari` alternatif istemci zinciriyle yeniden deneniyor.
+- **HLS & DASH Kalite Seçimi:** `downloadHlsToMp4` ve `downloadDashToMp4` artık `maxHeight` parametresine göre istenen çözünürlüğü (`<= maxHeight`) seçiyor; her zaman en yüksek bant genişliğine kilitlenmiyor.
+- **Çekmece Bildirimleri & Kuyruk Varsayılanı:** `DownloaderExtrasDrawer` içine `onToast` verilmediğinde görünen dahili bildirim şeridi eklendi; `toggleQueueItemMode` varsayılan video kalitesi `'720p'` → `'best'` olarak eşitlendi.
+
 ## [1.4.31]
 
 - **NewPipe `v0.27.2` & Gerçek Hata Sebebi:** `NewPipeExtractor` `v0.27.1` → `v0.27.2` güncellendi; YouTube/SoundCloud/Bandcamp/media.ccc.de dışındaki sitelerde artık önce NewPipe denenip *"yanıt vermedi"* uyarısı verilmiyor; yedek motora geçiş banner'ı artık genel *"yanıt vermedi"* yerine gerçek kısa nedeni (`HTTP 403`, `HTTP 429`, `zaman aşımı`, `desteklenmiyor`) gösteriyor.
