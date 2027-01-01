@@ -1,5 +1,12 @@
 # Sürüm Geçmişi
 
+## [1.4.43]
+
+- **Çerez Koruması & İndirici (`Y-01`, `Y-02`, `Y-06`, `Y-07`):** `LinkDownloader.tsx` içinde manuel çerez kasası boşken `bypassCookies:'1'` basılması düzeltildi (`cookieExplicitlyDisabled` ayrıldı) ve `retryFailedLink` `showSubtitlesAndCookie` bağımlılığından kurtarıldı; `MorphEnginesPlugin.java` içindeki 6 `tokenRefresh` bloğu `NO_COOKIE_SENTINEL` korumasına alındı ve `downloadDashToMp4` `extraHeaders` sonrası sentinel yeniden kilitlendi; DASH ayrıştırıcısı `AdaptationSet` yüksekliği ve rep-level `audio/mp4` MIME ayrımını destekliyor; Cobalt ses modunda `videoQuality` yerine `audioBitrate` gönderiliyor.
+- **Canlı Yakalama Tarayıcısı (`Y-03`):** `server.ts` `/api/idm-proxy` içinde opaque sandbox (`origin === 'null'`) `postMessage` hatası düzeltildi.
+- **Video & Galeri (`Y-04`, `Y-05`):** `ffmpegOps.ts` içindeki 8 `buildH264VideoEncodeArgs` çağrısının tamamı gerçek `Math.max(outW, outH)` geçiriyor (`orig` 1440p/4K doğru H.264 seviyesi); `remuxTsToMp4` (fMP4 HLS dahil) `KEY_ROTATION` → `setOrientationHint` uyguluyor.
+- **Güvenlik, RAM & UI (`Y-08`, `Y-09`, `Y-10`, `Y-11`, `Y-12`):** `docxToMarkdown`, `docOfficeExtras.ts` ve `projectStorage.ts` `readZipEntryCapped` ile korundu; `localBeamTransfer.ts` dosya adı sanitizasyonu (`..`/`.`/Windows reserved), `meta.size` doğrulaması ve `meta=null` sıfırlaması eklendi; `githubUpdater.ts` `isValidApkBlob` hatasında doğrulamasız `a.click()` yerine `{ok:false}` + `error` bildiriyor; `AdminPanel.tsx` hata çubuğu aralığı `gap-1` olarak sıkıştırıldı (buton boyutlarına dokunulmadı); `tests/v1443-audit-fixes.test.mjs` eklendi.
+
 ## [1.4.41]
 
 - **Video & Ses Akıcılık (`ffmpegOps.ts`, `EditorPopups.tsx`):** `buildH264VideoEncodeArgs` içine `1440p` (`5.0`/`5.1`) ve `4K` (`5.1`/`5.2`) dinamik H.264 seviyesi eklendi; `[aout]` ses zincirine (ters çevirme hariç) `aresample=async=1:first_pts=0` eklendi; `ExportConfirmPopup` `checkExportMemoryRisk` çağrısına gerçek `sourceSizeBytes` geçirildi.
