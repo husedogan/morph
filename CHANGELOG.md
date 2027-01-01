@@ -1,5 +1,11 @@
 # Sürüm Geçmişi
 
+## [1.4.37]
+
+- **Faz 1 — Video Akıcılığı, GOP & Ses Senkronu:** `buildH264VideoEncodeArgs` içine `-profile:v high -level 4.1`, düzenli GOP (`-g ${effFps*2} -keyint_min ${effFps}`) ve VFR→CFR (`-fps_mode cfr`) eklendi; hız dönüşümünde `setpts=(PTS-STARTPTS)*...` ile `start_time` kayması giderildi; `single_main_encode` ses çıkışına `-ar 48000 -ac 2 -af aresample=async=1:first_pts=0` eklendi.
+- **Faz 2 — MediaCodec, Yön (Rotate) & Galeri Bütünlüğü:** `h264_mediacodec` yoluna `-maxrate`/`-bufsize` eklendi (fallback'te kullanıcı bitrate'i korunur); `MediaMuxer` video birleştirme/kesmede `setOrientationHint(rotation)` ile dikey videoların yan dönmesi önlendi; `publishFileToMediaStoreDownloads` içine yazılan bayt sayısı (`copiedBytes == srcFile.length()`) ve `IS_PENDING` güncelleme doğrulaması eklendi.
+- **Faz 3 — `300px` Export UI & Büyük WASM Koruması:** `300px` ekranlarda format butonları (`grid-cols-3 min-[380px]:grid-cols-5 min-h-[38px]`), kodlayıcı profili (`grid-cols-1 min-[340px]:grid-cols-3`), çözünürlük etiketleri (`480p/1440p` `360px` altında gizli) ve `ExportConfirmPopup` alt butonları (`flex-col-reverse min-[340px]:flex-row`) rahatlatıldı; `deviceGuard.ts` içine `>100 MB` WASM bellek uyarısı eklendi.
+
 ## [1.4.35]
 
 - **`NewPipeExtractor v0.27.3` + `OkHttp 4.12.0`:** `NewPipeExtractor` en güncel `v0.27.3` sürümüne yükseltildi; `OkHttp 5.5.1` Android `compileSdk 37` istediği için Capacitor API 36 uyumlu en kararlı `4.12.0` sürümüne sabitlendi.
