@@ -1,5 +1,9 @@
 # Sürüm Geçmişi
 
+## [1.4.45]
+
+- **Düşük Öncelikli İyileştirmeler (`Y-01`, `Y-07`):** `MorphEnginesPlugin.java` `fetchTextHttpWithFinalUrl` içindeki `tokenRefresh` bloğunda çerez kapalıyken (`NO_COOKIE_SENTINEL`) 401/403 anında atılan gereksiz 1 ek retry kaldırıldı; `morphEnginesBridge.ts` Cobalt ses modunda `160`/`192` kbps seçimleri `128` yerine `256` kbps olarak yukarı yuvarlanıyor (kalite kaybı önlendi).
+
 ## [1.4.43]
 
 - **Çerez Koruması & İndirici (`Y-01`, `Y-02`, `Y-06`, `Y-07`):** `LinkDownloader.tsx` içinde manuel çerez kasası boşken `bypassCookies:'1'` basılması düzeltildi (`cookieExplicitlyDisabled` ayrıldı) ve `retryFailedLink` `showSubtitlesAndCookie` bağımlılığından kurtarıldı; `MorphEnginesPlugin.java` içindeki 6 `tokenRefresh` bloğu `NO_COOKIE_SENTINEL` korumasına alındı ve `downloadDashToMp4` `extraHeaders` sonrası sentinel yeniden kilitlendi; DASH ayrıştırıcısı `AdaptationSet` yüksekliği ve rep-level `audio/mp4` MIME ayrımını destekliyor; Cobalt ses modunda `videoQuality` yerine `audioBitrate` gönderiliyor.
