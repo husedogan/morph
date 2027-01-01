@@ -1,5 +1,11 @@
 # Sürüm Geçmişi
 
+## [1.4.41]
+
+- **Video & Ses Akıcılık (`ffmpegOps.ts`, `EditorPopups.tsx`):** `buildH264VideoEncodeArgs` içine `1440p` (`5.0`/`5.1`) ve `4K` (`5.1`/`5.2`) dinamik H.264 seviyesi eklendi; `[aout]` ses zincirine (ters çevirme hariç) `aresample=async=1:first_pts=0` eklendi; `ExportConfirmPopup` `checkExportMemoryRisk` çağrısına gerçek `sourceSizeBytes` geçirildi.
+- **İndirici Çerez, DASH & Yedek Motor Şeffaflığı:** `downloadUrlToDisk`, `downloadDashToMp4` ve `downloadMuxedStreamsToMp4` TS+Java köprülerine `disableWebViewCookie` / `NO_COOKIE_SENTINEL` eklendi; `downloadDashToMp4` artık `maxHeight` ile istenen çözünürlük üst sınırını uyguluyor; `yt-dlp` `403` fallback sırasında eşlikçi `pairReq` isteği `usedAltClient` ile alternatif `player_client` zincirini devralıyor; NewPipe → `yt-dlp` yönlendirmesinde açık bilgilendirme gösteriliyor.
+- **RAM & Güvenlik Sertleştirme:** `officeOps.ts` ZIP-bomb koruması için `readZipEntryCapped` (24 MB XML sınırı) ve XLSX satır/sütun sınırı (`20000×256` seyrek `Map`) eklendi; `localBeamTransfer.ts` içine `512 MB` boyut tavanı, `meta.name` sanitizasyonu, çift kopya kaldırma ve `close`/`error` dinlemesi eklendi; `githubUpdater.ts` stream SHA-256 uyuşmazlığında doğrulamasız fallback yerine `{ok: false}` dönüyor. *(Buton boyutları, pinch-zoom ve PDF kelime düzenlemeye dokunulmadı.)*
+
 ## [1.4.39]
 
 - **FFmpeg `-af` / `-filter_complex` Çakışma Düzeltmesi:** `single_main_encode` yolunda `-filter_complex` zaten `[aout]` üretirken ayrıca üst seviye `-af aresample=async=1:first_pts=0` eklenmesi engellendi (FFmpeg çıkış hatası giderildi).
