@@ -1,5 +1,13 @@
 # Sürüm Geçmişi
 
+## [1.4.39]
+
+- **FFmpeg `-af` / `-filter_complex` Çakışma Düzeltmesi:** `single_main_encode` yolunda `-filter_complex` zaten `[aout]` üretirken ayrıca üst seviye `-af aresample=async=1:first_pts=0` eklenmesi engellendi (FFmpeg çıkış hatası giderildi).
+- **Dinamik H.264 Seviyesi (`-level`):** `buildH264VideoEncodeArgs` çözünürlük ve FPS'ye göre dinamik seviye (`4K60` → `5.2`, `4K30` → `5.1`, `1080p60` → `4.2`, diğerleri → `4.1`) seçiyor.
+- **Bağımsız Hız Dönüşümü `PTS` Düzeltmesi:** `video_speed` tekil dönüşümünde `setpts=(PTS-STARTPTS)*...` ile başlangıç zaman damgası sıfırlanıyor.
+- **WASM Bellek Koruması (`inputSizeBytes`):** `EditorPopups.tsx`, `MediaConvertersDrawer.tsx` ve `VideoExtrasDrawer.tsx` artık `checkExportMemoryRisk` çağrısına gerçek tahmini/dosya boyutunu (`inputSizeBytes`) geçiriyor.
+- **Eski Android Galeri Tarama Desteği:** `MorphEnginesPlugin.java` eski `FileOutputStream` fallback yollarına (`saveFileToMediaStore`, `publishCachedFileToMediaStore`) `MediaScannerConnection.scanFile` eklendi.
+
 ## [1.4.37]
 
 - **Faz 1 — Video Akıcılığı, GOP & Ses Senkronu:** `buildH264VideoEncodeArgs` içine `-profile:v high -level 4.1`, düzenli GOP (`-g ${effFps*2} -keyint_min ${effFps}`) ve VFR→CFR (`-fps_mode cfr`) eklendi; hız dönüşümünde `setpts=(PTS-STARTPTS)*...` ile `start_time` kayması giderildi; `single_main_encode` ses çıkışına `-ar 48000 -ac 2 -af aresample=async=1:first_pts=0` eklendi.
